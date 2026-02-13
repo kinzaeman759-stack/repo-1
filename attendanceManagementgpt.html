@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Management App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f4f6f9;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input, select {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      padding: 6px 12px;
+      margin: 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+    }
+
+    .add-btn {
+      background-color: green;
+      color: white;
+    }
+
+    .edit-btn {
+      background-color: orange;
+      color: white;
+    }
+
+    .delete-btn {
+      background-color: red;
+      color: white;
+    }
+
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: white;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #333;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Attendance Management System</h1>
+
+  <input type="text" id="name" placeholder="Enter Student Name">
+  
+  <select id="status">
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+  </select>
+
+  <button class="add-btn" onclick="addAttendance()">Add</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceTable">
+    </tbody>
+  </table>
+
+<script>
+let attendanceList = [];
+let editIndex = -1;
+
+function addAttendance() {
+  let name = document.getElementById("name").value;
+  let status = document.getElementById("status").value;
+
+  if(name === "") {
+    alert("Please enter student name!");
+    return;
+  }
+
+  if(editIndex === -1) {
+    attendanceList.push({ name, status });
+  } else {
+    attendanceList[editIndex] = { name, status };
+    editIndex = -1;
+  }
+
+  document.getElementById("name").value = "";
+  renderTable();
+}
+
+function renderTable() {
+  let table = document.getElementById("attendanceTable");
+  table.innerHTML = "";
+
+  attendanceList.forEach((student, index) => {
+    table.innerHTML += `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${student.name}</td>
+        <td>${student.status}</td>
+        <td>
+          <button class="edit-btn" onclick="editAttendance(${index})">Edit</button>
+          <button class="delete-btn" onclick="deleteAttendance(${index})">Delete</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+function editAttendance(index) {
+  document.getElementById("name").value = attendanceList[index].name;
+  document.getElementById("status").value = attendanceList[index].status;
+  editIndex = index;
+}
+
+function deleteAttendance(index) {
+  attendanceList.splice(index, 1);
+  renderTable();
+}
+</script>
+
+</body>
+</html>
