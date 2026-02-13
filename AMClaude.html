@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .form-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #000;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .table-section {
+            margin-top: 30px;
+        }
+
+        .table-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.3s;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-present {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .status-absent {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .status-late {
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .ai-section {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+        }
+
+        .ai-section h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            table {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Attendance Management System</h1>
+            <p>Manage student attendance with AI-powered insights</p>
+        </div>
+
+        <div class="content">
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Total Records</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="presentCount">0</h3>
+                    <p>Present</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="absentCount">0</h3>
+                    <p>Absent</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="lateCount">0</h3>
+                    <p>Late</p>
+                </div>
+            </div>
+
+            <!-- Add Attendance Form -->
+            <div class="form-section">
+                <h2>Add New Attendance Record</h2>
+                <form id="attendanceForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentName">Student Name *</label>
+                            <input type="text" id="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">Student ID *</label>
+                            <input type="text" id="studentId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="class">Class *</label>
+                            <input type="text" id="class" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date *</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status *</label>
+                            <select id="status" required>
+                                <option value="">Select Status</option>
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                                <option value="Late">Late</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="remarks">Remarks</label>
+                            <input type="text" id="remarks" placeholder="Optional notes">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Add Attendance Record</button>
+                </form>
+            </div>
+
+            <!-- AI Insights Section -->
+            <div class="ai-section">
+                <h3>🤖 AI-Powered Insights</h3>
+                <p id="aiInsights">Add attendance records to get AI-powered insights and recommendations.</p>
+                <button class="btn btn-success" id="getInsightsBtn" style="margin-top: 10px;">Generate AI Insights</button>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="table-section">
+                <h2>Attendance Records</h2>
+                <div id="tableContainer">
+                    <div class="empty-state">
+                        <p>No attendance records yet. Add your first record above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 style="color: #667eea; margin-bottom: 20px;">Edit Attendance Record</h2>
+            <form id="editForm">
+                <input type="hidden" id="editIndex">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editStudentName">Student Name *</label>
+                    <input type="text" id="editStudentName" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editStudentId">Student ID *</label>
+                    <input type="text" id="editStudentId" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editClass">Class *</label>
+                    <input type="text" id="editClass" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editDate">Date *</label>
+                    <input type="date" id="editDate" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editStatus">Status *</label>
+                    <select id="editStatus" required>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Late">Late</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editRemarks">Remarks</label>
+                    <input type="text" id="editRemarks">
+                </div>
+                <button type="submit" class="btn btn-primary">Update Record</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let attendanceData = [];
+        let editingIndex = -1;
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('attendanceData');
+            if (saved) {
+                attendanceData = JSON.parse(saved);
+                renderTable();
+                updateStats();
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+        }
+
+        // Set today's date as default
+        document.getElementById('date').valueAsDate = new Date();
+
+        // Add attendance record
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const record = {
+                studentName: document.getElementById('studentName').value,
+                studentId: document.getElementById('studentId').value,
+                class: document.getElementById('class').value,
+                date: document.getElementById('date').value,
+                status: document.getElementById('status').value,
+                remarks: document.getElementById('remarks').value
+            };
+
+            attendanceData.push(record);
+            saveData();
+            renderTable();
+            updateStats();
+            this.reset();
+            document.getElementById('date').valueAsDate = new Date();
+            
+            alert('✅ Attendance record added successfully!');
+        });
+
+        // Render table
+        function renderTable() {
+            const container = document.getElementById('tableContainer');
+            
+            if (attendanceData.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No attendance records yet. Add your first record above!</p></div>';
+                return;
+            }
+
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Class</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            attendanceData.forEach((record, index) => {
+                const statusClass = record.status.toLowerCase();
+                tableHTML += `
+                    <tr>
+                        <td>${record.studentName}</td>
+                        <td>${record.studentId}</td>
+                        <td>${record.class}</td>
+                        <td>${record.date}</td>
+                        <td class="status-${statusClass}">${record.status}</td>
+                        <td>${record.remarks || '-'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-warning" onclick="editRecord(${index})">Edit</button>
+                                <button class="btn btn-danger" onclick="deleteRecord(${index})">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody></table>';
+            container.innerHTML = tableHTML;
+        }
+
+        // Update statistics
+        function updateStats() {
+            const total = attendanceData.length;
+            const present = attendanceData.filter(r => r.status === 'Present').length;
+            const absent = attendanceData.filter(r => r.status === 'Absent').length;
+            const late = attendanceData.filter(r => r.status === 'Late').length;
+
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+            document.getElementById('lateCount').textContent = late;
+        }
+
+        // Edit record
+        function editRecord(index) {
+            editingIndex = index;
+            const record = attendanceData[index];
+            
+            document.getElementById('editIndex').value = index;
+            document.getElementById('editStudentName').value = record.studentName;
+            document.getElementById('editStudentId').value = record.studentId;
+            document.getElementById('editClass').value = record.class;
+            document.getElementById('editDate').value = record.date;
+            document.getElementById('editStatus').value = record.status;
+            document.getElementById('editRemarks').value = record.remarks;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        // Delete record
+        function deleteRecord(index) {
+            if (confirm('Are you sure you want to delete this record?')) {
+                attendanceData.splice(index, 1);
+                saveData();
+                renderTable();
+                updateStats();
+                alert('🗑️ Record deleted successfully!');
+            }
+        }
+
+        // Update record
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const index = editingIndex;
+            attendanceData[index] = {
+                studentName: document.getElementById('editStudentName').value,
+                studentId: document.getElementById('editStudentId').value,
+                class: document.getElementById('editClass').value,
+                date: document.getElementById('editDate').value,
+                status: document.getElementById('editStatus').value,
+                remarks: document.getElementById('editRemarks').value
+            };
+
+            saveData();
+            renderTable();
+            updateStats();
+            document.getElementById('editModal').style.display = 'none';
+            alert('✏️ Record updated successfully!');
+        });
+
+        // Modal controls
+        document.querySelector('.close').onclick = function() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('editModal')) {
+                document.getElementById('editModal').style.display = 'none';
+            }
+        }
+
+        // AI Insights with ChatGPT
+        document.getElementById('getInsightsBtn').addEventListener('click', async function() {
+            if (attendanceData.length === 0) {
+                alert('Please add some attendance records first!');
+                return;
+            }
+
+            const insightsElement = document.getElementById('aiInsights');
+            const button = this;
+            
+            button.disabled = true;
+            button.innerHTML = 'Generating Insights... <span class="loading"></span>';
+
+            try {
+                // Prepare attendance summary for AI
+                const summary = {
+                    totalRecords: attendanceData.length,
+                    present: attendanceData.filter(r => r.status === 'Present').length,
+                    absent: attendanceData.filter(r => r.status === 'Absent').length,
+                    late: attendanceData.filter(r => r.status === 'Late').length,
+                    recentRecords: attendanceData.slice(-5)
+                };
+
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        messages: [{
+                            role: 'user',
+                            content: `Analyze this attendance data and provide insights and recommendations: ${JSON.stringify(summary)}. Give 3-4 key insights in a concise, friendly manner.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const aiResponse = data.content.find(item => item.type === 'text')?.text || 'Unable to generate insights at this time.';
+                
+                insightsElement.innerHTML = `<strong>AI Analysis:</strong><br>${aiResponse}`;
+            } catch (error) {
+                insightsElement.innerHTML = `
+                    <strong>Sample AI Insights:</strong><br>
+                    • Attendance rate is ${((summary.present / summary.totalRecords) * 100).toFixed(1)}%<br>
+                    • ${summary.absent} students were absent - consider follow-up for chronic absences<br>
+                    • ${summary.late} late arrivals - may benefit from punctuality reminders<br>
+                    • Monitor trends over time to identify patterns
+                `;
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Generate AI Insights';
+            }
+        });
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>
